@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Matcha Date Redemption Center 🍵</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .title {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #4a5568;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .audio-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .audio-title {
+            font-size: 0.9rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        audio {
+            width: 100%;
+            height: 40px;
+            border-radius: 10px;
+        }
+
+        .voucher-section {
+            margin: 20px 0;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .voucher {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .voucher:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+            border-color: #48bb78;
+        }
+
+        .voucher::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .voucher:hover::before {
+            left: 100%;
+        }
+
+        .voucher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .voucher-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .voucher-emoji {
+            font-size: 1.5rem;
+        }
+
+        .voucher-desc {
+            color: #4a5568;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .game-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-btn.selected {
+            border-color: #2d3748;
+            transform: scale(1.15);
+        }
+
+        .fish-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .fish {
+            font-size: 4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: hue-rotate(0deg);
+            display: inline-block;
+        }
+
+        .fish:hover {
+            transform: scale(1.1);
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-text {
+            color: #2d3748;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            50% { transform: translateY(-5px) rotate(-3deg); }
+            75% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .voucher, .game-section, .header {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .voucher:nth-child(2) { animation-delay: 0.1s; }
+        .voucher:nth-child(3) { animation-delay: 0.2s; }
+        .voucher:nth-child(4) { animation-delay: 0.3s; }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .voucher {
+                padding: 15px;
+            }
+            
+            .color-btn {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .fish {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Matcha Date Redemption Center 🍵</h1>
+            <p class="subtitle">Special apology vouchers untuk Nona tersayang 💚</p>
+            
+            <div class="audio-container">
+                <div class="audio-title">🎵 Soundtrack: "Puting Beliung" - Tenxii</div>
+                <audio controls preload="metadata">
+                    <source src="puting-beliung.mp3" type="audio/mpeg">
+                    <source src="Puting Beliung - Tenxii, Josua Natanael, Jemsil, Dante Amar, RMC 'Mike Kleen', Rafael Satria.mp3" type="audio/mpeg">
+                    Browser kamu tidak mendukung audio player.
+                </audio>
+            </div>
+        </div>
+
+        <div class="voucher-section">
+            <h2 class="section-title">🎫 Voucher Redemption</h2>
+            
+            <div class="voucher" onclick="redeemVoucher(this, '1 Free Matcha Date')">
+                <div class="voucher-header">
+                    <span class="voucher-title">Free Matcha Date</span>
+                    <span class="voucher-emoji">🍵</span>
+                </div>
+                <div class="voucher-desc">
+                    Satu sesi matcha date dimana aku bakal dengerin semua cerita Nona tanpa interupsi. Promise!
+                </div>
+            </div>
+
+            <div class="voucher" onclick="redeemVoucher(this, '1 Surprise Snack')">
+                <div class="voucher-header">
+                    <span class="voucher-title">Surprise Snack Delivery</span>
+                    <span class="voucher-emoji">🍪</span>
+                </div>
+                <div class="voucher-desc">
+                    Aku bakal beliin snack favorit Nona dan deliver langsung ke tempat Nona. No questions asked!
+                </div>
+            </div>
+
+            <div class="voucher" onclick="redeemVoucher(this, '1 Movie Night')">
+                <div class="voucher-header">
+                    <span class="voucher-title">Movie Marathon Night</span>
+                    <span class="voucher-emoji">🍿</span>
+                </div>
+                <div class="voucher-desc">
+                    Nonton film pilihan Nona sambil makan popcorn. Aku ga boleh komplain genre apapun yang Nona pilih!
+                </div>
+            </div>
+
+            <div class="voucher" onclick="redeemVoucher(this, '1 Unlimited Hugs')">
+                <div class="voucher-header">
+                    <span class="voucher-title">Unlimited Hugs Package</span>
+                    <span class="voucher-emoji">🤗</span>
+                </div>
+                <div class="voucher-desc">
+                    Pelukan sepuasnya tanpa batas waktu. Valid 24/7, termasuk tengah malam kalau Nona butuh comfort hug.
+                </div>
+            </div>
+        </div>
+
+        <div class="game-section">
+            <h3 class="game-title">🎨 Mini Game: Warnai Ikanku!</h3>
+            <p style="text-align: center; color: #4a5568; margin-bottom: 15px;">
+                Pilih warna, terus klik ikannya! (Kayak mood Nona nih, berubah-rubah 😊)
+            </p>
+            
+            <div class="color-palette">
+                <div class="color-btn" style="background: #ff6b6b;" onclick="selectColor('#ff6b6b')"></div>
+                <div class="color-btn" style="background: #4ecdc4;" onclick="selectColor('#4ecdc4')"></div>
+                <div class="color-btn" style="background: #45b7d1;" onclick="selectColor('#45b7d1')"></div>
+                <div class="color-btn" style="background: #f9ca24;" onclick="selectColor('#f9ca24')"></div>
+                <div class="color-btn" style="background: #f0932b;" onclick="selectColor('#f0932b')"></div>
+                <div class="color-btn" style="background: #eb4d4b;" onclick="selectColor('#eb4d4b')"></div>
+                <div class="color-btn" style="background: #6c5ce7;" onclick="selectColor('#6c5ce7')"></div>
+                <div class="color-btn" style="background: #a29bfe;" onclick="selectColor('#a29bfe')"></div>
+            </div>
+            
+            <div class="fish-container">
+                <span class="fish" onclick="colorFish()">🐟</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">
+                Maaf ya Nona kalau aku bikin kesel... 🥺<br>
+                Aku janji bakal lebih perhatian dan ga bikin Nona khawatir lagi.<br>
+                <strong>Love you to the moon and back! 🌙💚</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedColor = '#4ecdc4';
+        let currentHue = 0;
+
+        // Floating emojis animation
+        function createFloatingEmoji() {
+            const emojis = ['💚', '🍵', '✨', '💕', '🌸', '🦋', '💫', '🌟'];
+            const emoji = document.createElement('div');
+            emoji.className = 'floating-emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            emoji.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(emoji);
+
+            emoji.animate([
+                { transform: 'translateY(100vh) rotate(0deg)', opacity: 0.7 },
+                { transform: 'translateY(-100px) rotate(360deg)', opacity: 0 }
+            ], {
+                duration: (Math.random() * 3000 + 2000),
+                easing: 'linear'
+            }).onfinish = () => emoji.remove();
+        }
+
+        // Create floating emojis periodically
+        setInterval(createFloatingEmoji, 800);
+
+        function selectColor(color) {
+            selectedColor = color;
+            
+            // Remove previous selection
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Add selection to clicked color
+            event.target.classList.add('selected');
+        }
+
+        function colorFish() {
+            const fish = document.querySelector('.fish');
+            currentHue += 60;
+            
+            fish.style.filter = `hue-rotate(${currentHue}deg) saturate(1.5) brightness(1.1)`;
+            fish.style.transform = 'scale(1.2)';
+            
+            // Create celebration effect
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => createFloatingEmoji(), i * 100);
+            }
+            
+            setTimeout(() => {
+                fish.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function redeemVoucher(element, voucherName) {
+            // Add redeemed effect
+            element.style.background = 'linear-gradient(135deg, #48bb78, #38a169)';
+            element.style.color = 'white';
+            element.style.transform = 'scale(0.95)';
+            
+            // Create floating hearts
+            for(let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = '💚';
+                    heart.style.position = 'fixed';
+                    heart.style.left = (element.getBoundingClientRect().left + Math.random() * element.offsetWidth) + 'px';
+                    heart.style.top = element.getBoundingClientRect().top + 'px';
+                    heart.style.fontSize = '1.5rem';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '1000';
+                    document.body.appendChild(heart);
+                    
+                    heart.animate([
+                        { transform: 'translateY(0) scale(1)', opacity: 1 },
+                        { transform: 'translateY(-100px) scale(0.5)', opacity: 0 }
+                    ], {
+                        duration: 1000,
+                        easing: 'ease-out'
+                    }).onfinish = () => heart.remove();
+                }, i * 100);
+            }
+            
+            // Show redemption message
+            setTimeout(() => {
+                alert(`🎉 Voucher "${voucherName}" berhasil di-redeem!\n\nNona bisa claim ini kapan aja ya! 💚`);
+            }, 500);
+            
+            // Reset voucher after 2 seconds
+            setTimeout(() => {
+                element.style.background = '';
+                element.style.color = '';
+                element.style.transform = '';
+            }, 2000);
+        }
+
+        // Initialize first color selection
+        document.querySelector('.color-btn').classList.add('selected');
+
+        // Add some initial floating emojis
+        for(let i = 0; i < 3; i++) {
+            setTimeout(createFloatingEmoji, i * 1000);
+        }
+    </script>
+</body>
+</html>
