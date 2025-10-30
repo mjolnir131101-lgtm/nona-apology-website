@@ -5,337 +5,314 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Matcha Date Redemption Center 🍵</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap');
-        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
         }
-        
+
         body {
-            font-family: 'Quicksand', sans-serif;
-            background: linear-gradient(135deg, #a8e6cf, #dcedc1, #ffd3a5);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #81C784 0%, #4CAF50 100%);
             min-height: 100vh;
-            padding: 10px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 25px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-        }
-        
-        .header {
-            background: linear-gradient(45deg, #88c999, #a8d8a8);
-            padding: 20px;
-            text-align: center;
-            color: white;
+            overflow-x: hidden;
             position: relative;
         }
-        
-        .header::before {
-            content: '🍵';
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
             position: absolute;
-            top: 10px;
-            left: 20px;
-            font-size: 1.8em;
-            animation: bounce 2s infinite;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1.5rem;
+            animation: float-up 6s linear infinite;
         }
-        
-        .header::after {
-            content: '🐠';
-            position: absolute;
-            top: 10px;
-            right: 20px;
-            font-size: 1.8em;
-            animation: swim 3s infinite;
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
         }
-        
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            position: relative;
+            z-index: 10;
         }
-        
-        @keyframes swim {
-            0%, 100% { transform: translateX(0); }
-            50% { transform: translateX(10px); }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 25px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
-        
-        .header h1 {
-            font-size: 2em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+
+        .title {
+            font-size: 1.6rem;
+            color: #2E7D32;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
-        
-        .header p {
-            font-size: 1em;
+
+        .subtitle {
+            color: #388E3C;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 20px;
         }
-        
-        .audio-section {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 15px;
+
+        .audio-player {
+            background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+            border-radius: 20px;
             padding: 15px;
             margin-top: 15px;
-            backdrop-filter: blur(5px);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
         }
-        
+
         .audio-title {
-            font-size: 0.9em;
+            font-size: 0.85rem;
+            color: #1B5E20;
             margin-bottom: 8px;
             text-align: center;
-            color: white;
             font-weight: 600;
         }
-        
+
         audio {
             width: 100%;
             height: 35px;
-            border-radius: 10px;
+            border-radius: 15px;
             outline: none;
         }
-        
-        .content {
-            padding: 20px;
-        }
-        
-        .apology-section {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background: linear-gradient(45deg, #fff9e6, #fff5f5);
-            border-radius: 15px;
-            border: 2px dashed #ff9999;
-        }
-        
-        .apology-section h2 {
-            color: #ff6b6b;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
-        
-        .apology-section p {
-            color: #666;
-            line-height: 1.6;
-            font-size: 1em;
-        }
-        
-        .voucher-section {
+
+        .voucher-grid {
             display: grid;
-            grid-template-columns: 1fr;
             gap: 15px;
-            margin-bottom: 30px;
+            margin: 25px 0;
         }
-        
+
         .voucher {
-            background: linear-gradient(45deg, #e8f5e8, #f0f8f0);
-            border: 3px solid #88c999;
-            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
             padding: 20px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
             cursor: pointer;
-            min-height: 120px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .voucher::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .voucher:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-color: #4CAF50;
+        }
+
+        .voucher:hover::before {
+            left: 100%;
+        }
+
+        .voucher:active {
+            transform: translateY(-4px) scale(0.98);
+        }
+
+        .voucher-header {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            touch-action: manipulation;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
         }
-        
-        .voucher:hover, .voucher:active {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(136, 201, 153, 0.3);
+
+        .voucher-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1B5E20;
+            flex: 1;
         }
-        
+
         .voucher-icon {
-            font-size: 2.5em;
-            margin-bottom: 10px;
+            font-size: 1.8rem;
+            margin-left: 10px;
         }
-        
-        .voucher h3 {
-            color: #2d5a3d;
-            margin-bottom: 10px;
-            font-size: 1.2em;
+
+        .voucher-desc {
+            color: #424242;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            font-weight: 400;
         }
-        
-        .voucher p {
-            color: #666;
-            font-size: 0.9em;
-            line-height: 1.4;
-        }
-        
-        .coloring-section {
-            background: linear-gradient(45deg, #fff, #f8f8ff);
-            border-radius: 15px;
-            padding: 20px;
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 25px 20px;
+            margin: 25px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
             text-align: center;
-            border: 2px solid #e0e0e0;
         }
-        
-        .coloring-section h2 {
-            color: #6b5b95;
+
+        .game-title {
+            font-size: 1.3rem;
+            color: #1B5E20;
             margin-bottom: 15px;
-            font-size: 1.8em;
+            font-weight: 700;
         }
-        
-        .coloring-palette {
+
+        .game-subtitle {
+            color: #388E3C;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .color-palette {
             display: flex;
             justify-content: center;
-            gap: 8px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin: 20px 0;
             flex-wrap: wrap;
-            padding: 10px;
         }
-        
-        .color-btn {
+
+        .color {
             width: 45px;
             height: 45px;
             border-radius: 50%;
             border: 3px solid white;
             cursor: pointer;
-            transition: transform 0.2s ease;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-            touch-action: manipulation;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
         }
-        
-        .color-btn:hover, .color-btn:active {
-            transform: scale(1.1);
-        }
-        
-        .color-btn.active {
-            border: 3px solid #333;
+
+        .color:hover {
             transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
         }
-        
-        .coloring-canvas {
-            display: flex;
-            justify-content: center;
-            margin-top: 20px;
-            padding: 10px;
+
+        .color.selected {
+            border-color: #1B5E20;
+            transform: scale(1.2);
+            box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.3);
         }
-        
-        .coloring-svg {
-            max-width: 100%;
-            width: 350px;
-            height: auto;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            background: white;
-            cursor: crosshair;
-            touch-action: manipulation;
-        }
-        
-        .colorable {
-            transition: all 0.2s ease;
-        }
-        
-        .colorable:hover {
-            opacity: 0.8;
-            stroke-width: 3;
-        }
-        
-        .footer {
-            background: linear-gradient(45deg, #ff9999, #ffb3b3);
+
+        .fish-area {
+            margin: 25px 0;
             padding: 20px;
+            background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+            border-radius: 20px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .fish {
+            font-size: 5rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-block;
+            filter: hue-rotate(0deg);
+        }
+
+        .fish:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .fish:active {
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 25px 20px;
             text-align: center;
-            color: white;
+            margin-top: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
         }
-        
-        .footer h3 {
-            margin-bottom: 10px;
-            font-size: 1.3em;
+
+        .footer-message {
+            color: #1B5E20;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 500;
         }
-        
-        .footer p {
-            font-size: 0.9em;
+
+        .footer-love {
+            color: #4CAF50;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 10px;
         }
-        
-        .heart {
-            color: #ff4757;
-            animation: heartbeat 1.5s infinite;
-        }
-        
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-        
-        .clicked {
-            animation: click-effect 0.3s ease;
-        }
-        
-        @keyframes click-effect {
-            0% { transform: scale(1); }
-            50% { transform: scale(0.95); }
-            100% { transform: scale(1); }
-        }
-        
-        /* Mobile optimizations */
-        @media (min-width: 768px) {
+
+        @media (max-width: 480px) {
             .container {
-                margin: 20px auto;
+                padding: 15px 10px;
             }
             
-            .voucher-section {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
+            .title {
+                font-size: 1.4rem;
             }
             
-            .header {
-                padding: 30px;
-            }
-            
-            .header h1 {
-                font-size: 2.5em;
-            }
-            
-            .content {
-                padding: 40px;
-            }
-            
-            .coloring-svg {
-                width: 400px;
-            }
-        }
-        
-        @media (min-width: 1024px) {
-            .voucher-section {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        
-        /* iOS specific fixes */
-        @supports (-webkit-touch-callout: none) {
             .voucher {
-                -webkit-tap-highlight-color: rgba(136, 201, 153, 0.3);
+                padding: 15px;
             }
             
-            .color-btn {
-                -webkit-tap-highlight-color: transparent;
+            .color {
+                width: 40px;
+                height: 40px;
             }
             
-            .colorable {
-                -webkit-tap-highlight-color: transparent;
+            .fish {
+                font-size: 4rem;
             }
         }
     </style>
 </head>
 <body>
+    <div class="floating-hearts"></div>
+    
     <div class="container">
         <div class="header">
-            <h1>Matcha Date Redemption Center</h1>
-            <p>Khusus untuk Nonaku tersayang yang suka matcha dan cheese cake 💚</p>
+            <h1 class="title">Matcha Date Redemption Center</h1>
+            <p class="subtitle">Khusus untuk Nonaku tersayang yang suka matcha dan cheese cake 💚</p>
             
-            <div class="audio-section">
-                <div class="audio-title">🎵 Soundtrack: "Puting Beliung" - Tenxii</div>
+            <div class="audio-player">
+                <div class="audio-title">🎵 "Puting Beliung" - Tenxii</div>
                 <audio controls preload="metadata">
                     <source src="puting-beliung.mp3" type="audio/mpeg">
                     <source src="Puting Beliung - Tenxii, Josua Natanael, Jemsil, Dante Amar, RMC 'Mike Kleen', Rafael Satria.mp3" type="audio/mpeg">
@@ -343,279 +320,195 @@
                 </audio>
             </div>
         </div>
-        
-        <div class="content">
-            <div class="apology-section">
-                <h2>Maaf ya Nona sayang... 😔</h2>
-                <p>Hari ini aku jadi partner yang kurang fokus... padahal kamu udah nunggu moment hangout kita, tapi aku malah kepikiran urusan gigi terus... aku tau kamu udah kangen quality time bareng, dan aku udah sia-siain waktu berharga itu. maaaf banget yaa, next time aku janji bakal lebih present! 💙</p>
-            </div>
-            
-            <h2 style="text-align: center; color: #2d5a3d; margin-bottom: 25px; font-size: 1.8em;">
-                Voucher Penebusan Dosa Anjay🎫
-            </h2>
-            
-            <div class="voucher-section">
-                <div class="voucher" onclick="clickVoucher(this)">
+
+        <div class="voucher-grid">
+            <div class="voucher" onclick="redeemVoucher(this, 'Proper Matcha Date')">
+                <div class="voucher-header">
+                    <div class="voucher-title">Proper Matcha Date</div>
                     <div class="voucher-icon">🍵</div>
-                    <h3>Proper Matcha Date</h3>
-                    <p>Full attention buat sayang, HP flight mode, ngobrol seru tentang apapun yang kamu mau ceritain tanpa aku potong!!</p>
                 </div>
-                
-                <div class="voucher" onclick="clickVoucher(this)">
-                    <div class="voucher-icon">🏺</div>
-                    <h3>Pottery Date Class</h3>
-                    <p>Bikin keramik bareng, kita bisa bikin mug couple atau asbak lucu (kita ga punya asbak proper)</p>
-                </div>
-                
-                <div class="voucher" onclick="clickVoucher(this)">
-                    <div class="voucher-icon">🍰</div>
-                    <h3>Cheese Cake Hunting</h3>
-                    <p>Nyari cheese cake terenakkk selain Artirasa gitu?? hehehe di Jakarta, complete with rating session and lots of laughs &lt;444</p>
-                </div>
-                
-                <div class="voucher" onclick="clickVoucher(this)">
-                    <div class="voucher-icon">💝</div>
-                    <h3>Full Day Priority</h3>
-                    <p>Satu hari penuh dimana kamu jadi prioritas utama akuuuu janji deeh no distractions, just the two of us tanpa albert HEHEHEHE</p>
+                <div class="voucher-desc">
+                    Full attention buat sayang, HP flight mode, ngobrol seru tentang apapun yang kamu mau ceritain tanpa aku potong!!
                 </div>
             </div>
-            
-            <div class="coloring-section">
-                <h2>Mini Game Mewarnai! 🎨</h2>
-                <p style="margin-bottom: 20px; color: #666;">Semoga ini bring your inner child ya sayang, ini ikan kecil buat kamu warnai sesuka hati! biar ga gabut malem ini karena kita tidur terpisah hihi</p>
-                
-                <div class="coloring-palette">
-                    <div class="color-btn active" style="background: #ff6b6b;" data-color="#ff6b6b"></div>
-                    <div class="color-btn" style="background: #4ecdc4;" data-color="#4ecdc4"></div>
-                    <div class="color-btn" style="background: #45b7d1;" data-color="#45b7d1"></div>
-                    <div class="color-btn" style="background: #96ceb4;" data-color="#96ceb4"></div>
-                    <div class="color-btn" style="background: #feca57;" data-color="#feca57"></div>
-                    <div class="color-btn" style="background: #ff9ff3;" data-color="#ff9ff3"></div>
-                    <div class="color-btn" style="background: #a8e6cf;" data-color="#a8e6cf"></div>
-                    <div class="color-btn" style="background: #ffd93d;" data-color="#ffd93d"></div>
+
+            <div class="voucher" onclick="redeemVoucher(this, 'Pottery Date Class')">
+                <div class="voucher-header">
+                    <div class="voucher-title">Pottery Date Class</div>
+                    <div class="voucher-icon">🏺</div>
                 </div>
-                
-                <div class="coloring-canvas">
-                    <svg class="coloring-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Fish Body -->
-                        <ellipse cx="200" cy="150" rx="80" ry="50" fill="#f0f0f0" stroke="#333" stroke-width="2" class="colorable" data-part="body"/>
-                        
-                        <!-- Fish Tail -->
-                        <path d="M120 150 L80 120 L80 180 Z" fill="#f0f0f0" stroke="#333" stroke-width="2" class="colorable" data-part="tail"/>
-                        
-                        <!-- Fish Fins -->
-                        <ellipse cx="180" cy="120" rx="15" ry="25" fill="#f0f0f0" stroke="#333" stroke-width="2" class="colorable" data-part="fin1"/>
-                        <ellipse cx="180" cy="180" rx="15" ry="25" fill="#f0f0f0" stroke="#333" stroke-width="2" class="colorable" data-part="fin2"/>
-                        
-                        <!-- Fish Eye -->
-                        <circle cx="230" cy="135" r="12" fill="white" stroke="#333" stroke-width="2"/>
-                        <circle cx="235" cy="135" r="6" fill="black"/>
-                        <circle cx="237" cy="133" r="2" fill="white"/>
-                        
-                        <!-- Fish Mouth -->
-                        <path d="M270 150 Q280 145 275 155" fill="none" stroke="#333" stroke-width="2"/>
-                        
-                        <!-- Bubbles -->
-                        <circle cx="300" cy="100" r="8" fill="#e3f2fd" stroke="#333" stroke-width="1" class="colorable" data-part="bubble1"/>
-                        <circle cx="320" cy="80" r="6" fill="#e3f2fd" stroke="#333" stroke-width="1" class="colorable" data-part="bubble2"/>
-                        <circle cx="340" cy="70" r="4" fill="#e3f2fd" stroke="#333" stroke-width="1" class="colorable" data-part="bubble3"/>
-                        
-                        <!-- Seaweed -->
-                        <path d="M50 280 Q60 250 50 220 Q40 190 50 160 Q60 130 50 100" fill="none" stroke="#4CAF50" stroke-width="4" class="colorable" data-part="seaweed1"/>
-                        <path d="M350 280 Q340 250 350 220 Q360 190 350 160" fill="none" stroke="#4CAF50" stroke-width="4" class="colorable" data-part="seaweed2"/>
-                    </svg>
+                <div class="voucher-desc">
+                    Bikin keramik bareng, kita bisa bikin mug couple atau asbak lucu (kita ga punya asbak proper)
                 </div>
-                
-                <p style="margin-top: 20px; color: #888; font-style: italic;">Klik/tap bagian ikan mana aja untuk mewarnai! 🐠</p>
+            </div>
+
+            <div class="voucher" onclick="redeemVoucher(this, 'Cheese Cake Hunting')">
+                <div class="voucher-header">
+                    <div class="voucher-title">Cheese Cake Hunting</div>
+                    <div class="voucher-icon">🍰</div>
+                </div>
+                <div class="voucher-desc">
+                    Nyari cheese cake terenakkk selain Artirasa gitu?? hehehe di Jakarta, complete with rating session and lots of laughs &lt;444
+                </div>
+            </div>
+
+            <div class="voucher" onclick="redeemVoucher(this, 'Full Day Priority')">
+                <div class="voucher-header">
+                    <div class="voucher-title">Full Day Priority</div>
+                    <div class="voucher-icon">💝</div>
+                </div>
+                <div class="voucher-desc">
+                    Satu hari penuh dimana kamu jadi prioritas utama akuuuu janji deeh no distractions, just the two of us tanpa albert HEHEHEHE
+                </div>
             </div>
         </div>
-        
+
+        <div class="game-container">
+            <h2 class="game-title">🐟 Mini Game: Warnai Ikanku!</h2>
+            <p class="game-subtitle">Semoga ini bring your inner child ya sayang, ini ikan kecil buat kamu warnai sesuka hati! biar ga gabut malem ini karena kita tidur terpisah hihi</p>
+            
+            <div class="color-palette">
+                <div class="color" style="background: #FF6B6B;" onclick="selectColor('#FF6B6B')"></div>
+                <div class="color" style="background: #4ECDC4;" onclick="selectColor('#4ECDC4')"></div>
+                <div class="color" style="background: #45B7D1;" onclick="selectColor('#45B7D1')"></div>
+                <div class="color" style="background: #F9CA24;" onclick="selectColor('#F9CA24')"></div>
+                <div class="color" style="background: #F0932B;" onclick="selectColor('#F0932B')"></div>
+                <div class="color" style="background: #EB4D4B;" onclick="selectColor('#EB4D4B')"></div>
+                <div class="color" style="background: #6C5CE7;" onclick="selectColor('#6C5CE7')"></div>
+                <div class="color" style="background: #A29BFE;" onclick="selectColor('#A29BFE')"></div>
+            </div>
+            
+            <div class="fish-area">
+                <div class="fish" onclick="colorFish()">🐟</div>
+            </div>
+        </div>
+
         <div class="footer">
-            <h3>Aku Sayang Kamu <span class="heart">💚</span></h3>
-            <p>Janji bakal jadi partner yang lebih baik dan kasih attention yang kamu deserve</p>
-            <p style="margin-top: 10px; font-style: italic;">- Partner kamu yang lagi belajar jadi lebih baik</p>
+            <div class="footer-message">
+                Maaf ya Nona kalau aku bikin kesel... 🥺<br>
+                Aku janji bakal lebih perhatian dan ga bikin Nona khawatir lagi.
+            </div>
+            <div class="footer-love">
+                Love you to the moon and back! 🌙💚
+            </div>
         </div>
     </div>
 
     <script>
-        let currentColor = '#ff6b6b';
-        
-        // Enhanced mobile support
-        function isMobile() {
-            return window.innerWidth <= 768 || 'ontouchstart' in window;
-        }
-        
-        // Color palette functionality with touch support
-        document.querySelectorAll('.color-btn').forEach(btn => {
-            // Mouse events
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                selectColor(this);
-            });
-            
-            // Touch events for mobile
-            btn.addEventListener('touchend', function(e) {
-                e.preventDefault();
-                selectColor(this);
-            });
-        });
-        
-        function selectColor(btn) {
-            document.querySelector('.color-btn.active').classList.remove('active');
-            btn.classList.add('active');
-            currentColor = btn.dataset.color;
-            
-            // Haptic feedback simulation for mobile
-            if (navigator.vibrate) {
-                navigator.vibrate(50);
-            }
-        }
-        
-        // Enhanced coloring functionality with touch support
-        document.querySelectorAll('.colorable').forEach(element => {
-            // Mouse events
-            element.addEventListener('click', function(e) {
-                e.preventDefault();
-                colorElement(this);
-            });
-            
-            // Touch events for mobile
-            element.addEventListener('touchend', function(e) {
-                e.preventDefault();
-                colorElement(this);
-            });
-            
-            // Prevent default touch behaviors
-            element.addEventListener('touchstart', function(e) {
-                e.preventDefault();
-            });
-            
-            element.addEventListener('touchmove', function(e) {
-                e.preventDefault();
-            });
-        });
-        
-        function colorElement(element) {
-            element.style.fill = currentColor;
-            
-            // Enhanced click effect
-            element.style.transform = 'scale(1.15)';
-            element.style.transition = 'transform 0.15s ease';
-            
-            setTimeout(() => {
-                element.style.transform = 'scale(1)';
-            }, 150);
-            
-            // Haptic feedback for mobile
-            if (navigator.vibrate) {
-                navigator.vibrate(30);
-            }
-        }
-        
-        // Enhanced voucher click with touch support
-        function clickVoucher(voucher) {
-            voucher.classList.add('clicked');
-            
-            // Haptic feedback
-            if (navigator.vibrate) {
-                navigator.vibrate(100);
-            }
-            
-            // Create floating heart effect
+        let selectedColor = '#4ECDC4';
+        let fishHue = 0;
+
+        // Floating hearts animation
+        function createFloatingHeart() {
+            const hearts = ['💚', '🍵', '✨', '💕', '🌸'];
             const heart = document.createElement('div');
-            heart.innerHTML = '💚';
+            heart.className = 'heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.querySelector('.floating-hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Create floating hearts periodically
+        setInterval(createFloatingHeart, 1500);
+
+        function selectColor(color) {
+            selectedColor = color;
+            
+            // Remove all selections
+            document.querySelectorAll('.color').forEach(c => {
+                c.classList.remove('selected');
+            });
+            
+            // Add selection to clicked color
+            event.target.classList.add('selected');
+        }
+
+        function colorFish() {
+            const fish = document.querySelector('.fish');
+            fishHue += 60;
+            
+            fish.style.filter = `hue-rotate(${fishHue}deg) saturate(1.3) brightness(1.1)`;
+            
+            // Create celebration hearts
+            for(let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    createCelebrationHeart();
+                }, i * 150);
+            }
+        }
+
+        function createCelebrationHeart() {
+            const heart = document.createElement('div');
+            heart.textContent = '💚';
             heart.style.position = 'fixed';
-            heart.style.fontSize = '24px';
+            heart.style.left = '50%';
+            heart.style.top = '50%';
+            heart.style.transform = 'translate(-50%, -50%)';
+            heart.style.fontSize = '2rem';
             heart.style.pointerEvents = 'none';
             heart.style.zIndex = '1000';
-            heart.style.userSelect = 'none';
-            
-            const rect = voucher.getBoundingClientRect();
-            heart.style.left = (rect.left + rect.width/2) + 'px';
-            heart.style.top = (rect.top + window.scrollY) + 'px';
-            
             document.body.appendChild(heart);
             
-            // Animate heart
-            let opacity = 1;
-            let yPos = 0;
-            const animate = () => {
-                yPos -= 3;
-                opacity -= 0.03;
-                heart.style.transform = `translateY(${yPos}px)`;
-                heart.style.opacity = opacity;
-                
-                if (opacity > 0) {
-                    requestAnimationFrame(animate);
-                } else {
-                    if (document.body.contains(heart)) {
-                        document.body.removeChild(heart);
-                    }
-                }
-            };
-            requestAnimationFrame(animate);
+            const angle = Math.random() * 360;
+            const distance = 100 + Math.random() * 100;
+            const endX = Math.cos(angle * Math.PI / 180) * distance;
+            const endY = Math.sin(angle * Math.PI / 180) * distance;
             
+            heart.animate([
+                { 
+                    transform: 'translate(-50%, -50%) scale(1)',
+                    opacity: 1 
+                },
+                { 
+                    transform: `translate(calc(-50% + ${endX}px), calc(-50% + ${endY}px)) scale(0.3)`,
+                    opacity: 0 
+                }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            }).onfinish = () => heart.remove();
+        }
+
+        function redeemVoucher(element, voucherName) {
+            // Visual feedback
+            element.style.background = 'linear-gradient(135deg, #4CAF50, #2E7D32)';
+            element.style.color = 'white';
+            element.style.transform = 'scale(0.95)';
+            
+            // Create celebration effect
+            for(let i = 0; i < 10; i++) {
+                setTimeout(() => createCelebrationHeart(), i * 100);
+            }
+            
+            // Show redemption message
             setTimeout(() => {
-                voucher.classList.remove('clicked');
-            }, 300);
+                alert(`🎉 Voucher "${voucherName}" berhasil di-redeem!\n\nNona bisa claim ini kapan aja! 💚`);
+            }, 600);
+            
+            // Reset voucher style
+            setTimeout(() => {
+                element.style.background = '';
+                element.style.color = '';
+                element.style.transform = '';
+            }, 2500);
         }
-        
-        // Optimized floating elements for mobile
-        function createFloatingElement() {
-            // Reduce frequency on mobile for performance
-            if (isMobile() && Math.random() > 0.3) return;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Select first color by default
+            document.querySelector('.color').classList.add('selected');
             
-            const elements = ['🍵', '🐠', '🍰', '💚'];
-            const element = document.createElement('div');
-            element.innerHTML = elements[Math.floor(Math.random() * elements.length)];
-            element.style.position = 'fixed';
-            element.style.fontSize = isMobile() ? '16px' : '20px';
-            element.style.pointerEvents = 'none';
-            element.style.zIndex = '999';
-            element.style.left = Math.random() * window.innerWidth + 'px';
-            element.style.top = window.innerHeight + 'px';
-            element.style.opacity = '0.6';
-            element.style.userSelect = 'none';
-            
-            document.body.appendChild(element);
-            
-            let yPos = window.innerHeight;
-            const speed = isMobile() ? 1 : 0.5 + Math.random() * 1;
-            
-            const float = () => {
-                yPos -= speed;
-                element.style.top = yPos + 'px';
-                
-                if (yPos > -50) {
-                    requestAnimationFrame(float);
-                } else {
-                    if (document.body.contains(element)) {
-                        document.body.removeChild(element);
-                    }
-                }
-            };
-            requestAnimationFrame(float);
-        }
-        
-        // Reduce floating frequency on mobile
-        const floatingInterval = isMobile() ? 8000 : 5000;
-        setInterval(createFloatingElement, floatingInterval);
-        
-        // Prevent zoom on double tap for iOS
-        document.addEventListener('touchstart', function(e) {
-            if (e.touches.length > 1) {
-                e.preventDefault();
+            // Create initial floating hearts
+            for(let i = 0; i < 3; i++) {
+                setTimeout(createFloatingHeart, i * 1000);
             }
         });
-        
-        let lastTouchEnd = 0;
-        document.addEventListener('touchend', function(e) {
-            const now = (new Date()).getTime();
-            if (now - lastTouchEnd <= 300) {
-                e.preventDefault();
-            }
-            lastTouchEnd = now;
-        }, false);
     </script>
 </body>
 </html>
